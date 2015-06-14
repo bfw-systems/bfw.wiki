@@ -1,6 +1,4 @@
-# Liste des modules existant
-
-Le framework de base ne permet pas d'aller loin, il lui faut des modules complémentaire pour fonctionner. Voici une liste non exostive des différents modules existant.<br>
+De base, le framework ne permet pas d'aller loin, il lui faut des modules complémentaire pour fonctionner. Voici une liste non exostive des différents modules existant.<br>
 Si vous avez créer un module et souhaiter le voir ajouter à la liste, [contactez-moi](https://github.com/bulton-fr).
 
 
