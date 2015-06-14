@@ -1,5 +1,3 @@
-# BFW Wiki
-
 BFW est un Framework PHP5 utilisant le principe MVC conçu pour être à la foi le léger et le plus modulable possible afin de s'accorder au maximum de projets PHP.
 <br><br>
 
