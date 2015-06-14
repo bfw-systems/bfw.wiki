@@ -1,6 +1,7 @@
 [Home](https://github.com/bulton-fr/bfw/wiki)<br>
 [Installation](https://github.com/bulton-fr/bfw/wiki/Installation)<br>
 [Configuration](https://github.com/bulton-fr/bfw/wiki/Configuration)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Apache2](https://github.com/bulton-fr/bfw/wiki/Apache2)<br>
 Modules<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Installation](https://github.com/bulton-fr/bfw/wiki/Installation-d'un-module)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Création](https://github.com/bulton-fr/bfw/wiki/Cr%C3%A9ation-d'un-nouveau-module)<br>
