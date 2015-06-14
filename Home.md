@@ -1,0 +1,15 @@
+# BFW Wiki
+
+BFW est un Framework PHP5 utilisant le principe MVC conçu pour être à la foi le léger et le plus modulable possible afin de s'accorder au maximum de projets PHP.
+<br><br>
+
+Seul le minimum est présent dans le framework.<br/>
+De base, il **n'y a pas** de : 
+* Gestion entre les routes et les controlleurs
+* Surcouche SGBD
+* Système de vue.
+ 
+<br>
+Ces trois éléments principaux sont à ajouter via les modules.<br>
+Il vous est possible d'exploiter sans problème des systèmes de routage/sgbd/vue déjà existant, l'intégration est simple.<br>
+Des systèmes sont déjà existant : voir la liste
