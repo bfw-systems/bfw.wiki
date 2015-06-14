@@ -8,4 +8,4 @@ Modules<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Contrôleurs](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant#controleurs)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SGBD](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant#sgbd)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vues](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant#vue)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[API](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant#controleurs#api)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[API](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant#api)<br>
