@@ -12,4 +12,4 @@ De base, il **n'y a pas** de :
 <br>
 Ces trois éléments principaux sont à ajouter via les modules.<br>
 Il vous est possible d'exploiter sans problème des systèmes de routage/sgbd/vue déjà existant, l'intégration est simple.<br>
-Des systèmes sont déjà existant : voir la liste
+Des systèmes sont déjà existant : [voir la liste](https://github.com/bulton-fr/bfw/wiki/Liste-des-modules-existant)
