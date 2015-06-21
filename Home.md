@@ -1,6 +1,9 @@
 BFW est un Framework PHP5 utilisant le principe MVC conçu pour être à la foi le léger et le plus modulable possible afin de s'accorder au maximum de projets PHP.
 <br><br>
 
+Le minimum requis pour utiliser le framework est uniquement d'avoir minimum PHP 5.3
+Suite à la sortie de PHP 7.0 à l'automne 2015, une version spécifique à PHP 7.0 sera mise en ligne.
+
 Seul le minimum est présent dans le framework.<br/>
 De base, il **n'y a pas** de : 
 * Gestion entre les routes et les controlleurs
