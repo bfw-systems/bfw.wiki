@@ -2,6 +2,7 @@
 [Installation](https://github.com/bulton-fr/bfw/wiki/Installation)<br>
 [Structure](https://github.com/bulton-fr/bfw/wiki/Structure)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Les fonctions](https://github.com/bulton-fr/bfw/wiki/Les-fonctions)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Les classes](https://github.com/bulton-fr/bfw/wiki/Les-classes)<br>
 [Configuration](https://github.com/bulton-fr/bfw/wiki/Configuration)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Apache2](https://github.com/bulton-fr/bfw/wiki/Apache2)<br>
 Modules<br>
