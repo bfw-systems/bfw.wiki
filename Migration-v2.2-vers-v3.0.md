@@ -700,6 +700,34 @@ Liste des options et leurs valeurs par défaut :
 Permet de récupérer l'instance de la classe `\BFW\Request` donnant les informations sur la requête HTTP effectuée.
 
 # Modification sur le fonctionnement interne d'un module
-@TODO
+## Fonctionnement en v2.2
+En v2.2, le chargement des modules avait lieu dans le fichier `BFW_init.php`.
+D'abord était chargé les modules dit "core" (database, template et contrôleur avec routing).
+Puis, plus tard dans ce même fichier, était lu tous les modules disponibles et des "temps de chargements" était définies (`modulesLoadTime_Module`, `modulesLoadTime_Visiteur` et `modulesLoadTime_EndInit`). A chaque phases les modules était chargés.
 
-...
+Le chargement des modules consistait à l'inclusions via un `require_once` directement dans le fichier `BFW_init.php`. Ainsi les modules était chargé dans le scope global de l'application et avait accès à toutes les variables qui avait auparavant été définies. Et toutes les variables définies dans le module appartenaient au scope global elles aussi, et étaient donc accessibles de n'importe où.
+
+Utilisé par le système de lecture du module, il existait en v2.2 deux moyens de définir les données d'un module. Soit avec un fichier php portant le même nom que le module; soit avec un fichier `module.json` définissant toutes les infos.
+Dans le cas d'un fichier php, il fallait appeler `$Modules->newMod` puis définir le module et ses informations pour le chargement (nom, priorité, dépendances, etc).
+
+## Fonction en v3.0
+En v3.0, la notion de module "core" et "app" existe toujours afin d'être certain de charger les modules nécessaire au bon fonctionnement (par exemple la connexion sql) soit chargé avant les autres.<br>
+Les modules core sont ceux définie dans le fichier de configuration du framework pour la clé "modules".<br>
+Les modules "app" sont tous chargés au même moment. Il n'y a plus de notion de charger avant la définition d'une classe système ou non. L'ordre est définie via un [arbre de dépendances](https://github.com/bulton-fr/dependency-tree) qui se base sur les informations `priority` et `require` du fichier de définition du module.
+
+A la différence de la v2.2, seul la définition via le fichier `module.json` est possible en v3.0. Son emplacement (dans le dossier déclaré comme "src" sur le fichier d'installation) et son format n'ont pas changés.<br>
+Tout est maintenant géré par la classe `Module` dont il existe une instance par module présent dans le dossier des modules.<br>
+Cette classe se charge de lire le ficher `module.json` afin d'obtenir les informations utiles à la génération de l'arbre de dépendances. Elle charge aussi le(s) fichier(s) de configuration du module via la classe `Config` dont il est possible de récupérer l'instance et d'avoir accès aux différentes configurations du module.
+
+En revanche, la manière de charger le module à complètement changé.<br>
+Le module est maintenant chargé dans une [closure](http://php.net/manual/fr/functions.anonymous.php). Ce qui veux dire que le fichier initialisant le module (déclaration "runner" dans le fichier `module.json`) n'est plus appelé dans le scope global. Il n'a donc plus accès à toutes les variables déclarées avant et ses variables ne seront pas disponibles depuis l'extérieur du module.<br>
+Dans le cas où il y a absolument besoin de récupérer une variable depuis le scope global, il est possible d'exploiter la variable php [`$GLOBALS`](http://php.net/manual/fr/reserved.variables.globals.php).
+
+Deux variables sont cependant accessible par le fichier initialisant le module. Il s'agit des variables
+* `$runnerFile` : Il s'agit du chemin vers le fichier initialisant le module.<br>
+Cette variable est présente afin de pouvoir inclure le fichier en question.
+* `$module` : Instance de classe `Module` correspondant au module qui est chargé.
+
+Du fait que la classe `Application` soit une classe sous le design pattern singleton; il est tout à fait possible de récupérer son instance via la méthode `getInstance` et de l'exploiter si besoin.
+
+Pour un exemple d'utilisation, il y a le [fichier d'initialisation](https://github.com/bulton-fr/bfw-hello-world/blob/master/src/helloWorld.php) du module "bfw-hello-world" utilisé par les tests d'installation.
