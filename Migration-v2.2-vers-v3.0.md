@@ -71,12 +71,21 @@ Il est possible de passer un tableau de paramètre à ces fonctions. En voici la
 * (boolean) `runSession` : S'il faut initialiser les sessions php ou non. Par défaut à `true`
 
 # Architecture des dossiers
-Dans le but d'une meilleurs organisation des dossiers, l'architecture des dossiers à changer.<br>
-Un script pour le déplacement automatiquement les dossiers et fichiers vers la nouvelle architecture sera mit en place.
+Dans le but d'une meilleurs organisation des dossiers, l'architecture des dossiers à changer.
 
 v2.2 | v3.0
 ---- | ----
 ![v2.2 tree](http://img.bulton.fr/github/bfw-tree-v2.2.png) | ![v3.0 tree](http://img.bulton.fr/github/bfw-tree-v3.0.png) 
+
+Il existe un script pour mettre à jour automatiquement toute l'architecture d'une application v2.2 en v3.0.
+```
+wget https://gist.github.com/bulton-fr/4b1930569aeb6d59dfbdf49366d1c5af/raw/bfw-migrate-2.2-to-3.0
+chmod +x bfw-migrate-2.2-to-3.0
+./bfw-migrate-2.2-to-3.0
+```
+Deux paramètres sont disponibles. Utilisez le paramètre `-h` ou `--help` pour plus d'informations.
+
+Ce script ne met à jour que la structure des dossiers. Il faudra ensuite mettre à jour le fichier `composer.json` pour récupérer la v3.0 puis mettre à jour le fichier de configuration (`/app/config/bfw/config.php`).
 
 # Constantes
 Du fait que l'architecture est changée, les constantes ont elle aussi changée. De plus, afin de respecter la norme PSR-2, les constantes sont toutes passées exclusivement en majuscule.
