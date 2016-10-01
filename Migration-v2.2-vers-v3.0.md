@@ -30,23 +30,29 @@ Ce choix s'explique par la possibilité de faire des tests unitaires sur ses hel
 
 A quelques exceptions, toutes les fonctions ont leurs équivalents en helpers.<br>
 Voici la liste des correspondances (dans l'ordre définie en v2)<br>
-* `getCliParams` => Utilisation directe de la [function](http://php.net/manual/fr/function.getopt.php) `getopt` de php
-* `displayMsg` => `\BFW\Helpers\Cli::displayMsg` et `\BFW\Helpers\Cli::displayMsgNL`
-* `colorForShell` => `\BFW\Helpers\Cli::colorForShell` _(protected method)_
-* `styleForShell` => `\BFW\Helpers\Cli::styleForShell` _(protected method)_
-* `hashage` => `\BFW\Helpers\Secure::hash`
-* `secure` => `\BFW\Helpers\Secure::securise`
-* `create_cookie` => `\BFW\Helpers\Cookies::create`
-* `nl2br_replace` => `\BFW\Helpers\Text::nl2br`
-* `redirection` => `\BFW\Helpers\Http::redirect`
-* `post` => `\BFW\Helpers\Secure::getSecurisedPostKey` _(Changement dans les paramètres et les retours)_
-* `get` => `\BFW\Helpers\Secure::getSecurisedGetKey` _(Changement dans les paramètres et les retours)_
-* `valid_mail` => `\BFW\Helpers\Datas::checkMail`
-* `ErrorView` => **Supprimé** : Cette genre de fonction doit être définie par le module de vue uniquement.
-* `logfile` => **Supprimé** : Cette genre de fonction doit être définie par un module de log uniquement.
-* `verifTypeData` => `\BFW\Helpers\Datas::checkType`
-* `getKernel` => `\BFW\Application::getInstance`
-* `is_session_started` => `\BFW\Helpers\Sessions::isStarted`
+* [`getCliParams`](#getcliparams)  => Utilisation directe de la function [`getopt`](http://php.net/manual/fr/function.getopt.php) de php
+* [`displayMsg`](#displaymsg) => `\BFW\Helpers\Cli::displayMsg` et `\BFW\Helpers\Cli::displayMsgNL`
+* [`colorForShell`](#colorforshell) => `\BFW\Helpers\Cli::colorForShell` _(protected method)_
+* [`styleForShell`](#styleforshell) => `\BFW\Helpers\Cli::styleForShell` _(protected method)_
+* [`hashage`](#hashage) => `\BFW\Helpers\Secure::hash`
+* [`secure`](#secure) => `\BFW\Helpers\Secure::securise`
+* [`create_cookie`](#create_cookie) => `\BFW\Helpers\Cookies::create`
+* [`nl2br_replace`](#nl2br_replace) => `\BFW\Helpers\Text::nl2br`
+* [`redirection`](#redirection) => `\BFW\Helpers\Http::redirect`
+* [`post`](#post) => `\BFW\Helpers\Secure::getSecurisedPostKey` _(Changement dans les paramètres et les retours)_
+* [`get`](#get) => `\BFW\Helpers\Secure::getSecurisedGetKey` _(Changement dans les paramètres et les retours)_
+* [`valid_mail`](#valid_mail) => `\BFW\Helpers\Datas::checkMail`
+* [`ErrorView`](#errorview) => **Supprimé** : Cette genre de fonction doit être définie par le module de vue uniquement.
+* [`logfile`](#logfile) => **Supprimé** : Cette genre de fonction doit être définie par un module de log uniquement.
+* [`verifTypeData`](#veriftypedata) => `\BFW\Helpers\Datas::checkType`
+* [`getKernel`](#getkernel) => `\BFW\Application::getInstance`
+* [`is_session_started`](#is_session_started) => `\BFW\Helpers\Sessions::isStarted`
+
+## getCliParams
+v2.2 `function getCliParams($options, $longopts = array())`
+
+Cette fonction a été supprimé au profit de l'utilisation direct de la fonction php [`getopt`](http://php.net/manual/fr/function.getopt.php).<br>
+Les paramètres et le retour sont identique puisque la fonction `getCliParams` exploitait la fonction `getopt`. Les actions qui était faites en plus n'était finalement pas nécessaire. D'où le choix de la supprimer.
 
 ## displayMsg
 v2.2 `function displayMsg($msg, $colorTxt = null, $colorBg = null, $style = 'normal')`<br>
