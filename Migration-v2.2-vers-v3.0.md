@@ -5,6 +5,46 @@ La version 3.0.0 du framework sortira bientôt; et dans le but de simplifier la 
 La v3.0.0 étant une mise à jour majeure, de nombreux bc-break sont présent.<br>
 À cause du nombre d'utilisateur assez limité en v2, j'ai pris le partie de ne pas faire de rétrocompatibilité avec la v2 pour les bc-break.
 
+# Sommaire
+* [Version de PHP](#version-de-php)
+* [Initialisation du framework](#initialisation-du-framework)
+* [Architecture des dossiers](#architecture-des-dossiers)
+* [Constantes](#constantes)
+* [Fonctions](#fonctions)
+    * [getCliParams](#getcliparams)
+    * [displayMsg](#displaymsg)
+    * [colorForShell](#colorforshell)
+    * [styleForShell](#styleforshell)
+    * [hashage](#hashage)
+    * [secure](#secure)
+    * [create_cookie](#create_cookie)
+    * [nl2br_replace](#nl2br_replace)
+    * [redirection](#redirection)
+    * [post](#post)
+    * [get](#get)
+    * [valid_mail](#valid_mail)
+    * [ErrorView](#errorview)
+    * [logfile](#logfile)
+    * [verifTypeData](#veriftypedata)
+    * [getKernel](#getkernel)
+    * [is_session_started](#is_session_started)
+* [Class](#class)
+    * [CreateClasse](#createclasse)
+    * [Date](#date)
+    * [Form](#form)
+    * [Kernel](#kernel)
+    * [Modules](#modules)
+    * [Observer](#observer)
+    * [Ram](#ram)
+    * [Visiteur](#visiteur)
+    * [XmlWriterCustom](#xmlwritercustom)
+* [Utilisation de la classe Application](#utilisation-de-la-classe-application)
+    * [Fonctionnement](#fonctionnement)
+    * [Getters disponibles](#getters-disponibles)
+* [Modification sur le fonctionnement interne d'un module](#modification-sur-le-fonctionnement-interne-dun-module)
+    * [Fonctionnement en v2.2](#fonctionnement-en-v22)
+    * [Fonction en v3.0](#fonction-en-v30)
+
 # Version de PHP
 v2 : PHP >= 5.3<br>
 v3 : PHP >= 5.6
