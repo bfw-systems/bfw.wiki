@@ -245,7 +245,7 @@ En plus des changements sur les fonctions, les classes aussi on été refaites.
 * [`Form`](#form) : Renommage des méthodes et ajout de nouvelle méthodes à propos du stockage des tokens
 * [`Kernel`](#kernel) : Devient la classe `Application`
 * [`Modules`](#modules) : Devient les classe `Modules` et `Module`
-* [`Observer`](#observer) : **Supprimée** ... Sera remit d'ici quelques temps.
+* [`Observer`](#observer) : **Supprimée** Étendre de la classe PHP [SplObserver](http://php.net/manual/fr/class.splobserver.php) suffit dorénavant.
 * [`Ram`](#ram) : Devient les classes `Memcache` et `Memcached`
 * [`Visiteur`](#visiteur) : Devient la class `Request`
 * [`XmlWriterCustom`](#xmlwritercustom) : **Supprimée** Elle aurait ça place dans un module.
@@ -414,9 +414,20 @@ Il ne faut pas pour autant avoir peur d'avoir beaucoup de module. En PHP c'est l
 Pour plus d'informations à propos du fonctionnement des classes `Modules` et `Module`, merci de se référer au chapitre [Modification sur le fonctionnement interne d'un module](#modification-sur-le-fonctionnement-interne-dun-module).
 
 ## Observer
-Cette classe à pour but de simplifier l'usage du `SplOberser` dans le cadre du design pattern [Observateur](https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)).<br>
-Elle a été supprimée en v3.0 dans un premier temps mais sera remise avant la sortie officiel de la v3.0.<br>
-Cette partie sera donc mise à jour en conséquence à ce moment là.
+Cette classe avait pour but de simplifier l'usage du `SplOberser` dans le cadre du design pattern [Observateur](https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)).<br>
+Elle a été supprimée en v3.0 puisque suite à la création de la classe `Subject`, celle-ci n'est plus nécessaire pour utiliser le système d'observateur. Étendre de la classe PHP [`SplObserver`](http://php.net/manual/fr/class.splobserver.php) est suffisant.
+
+Voici un exemple d'utilisation copié depuis la classe Observer utilisé dans les test unitaires.
+```php
+class MyObserver implements \SplObserver
+{
+    public function update(\BFW\Subjects $subject)
+    {
+        echo 'Action: '.$subject->getAction()."\n";
+        echo 'Contexte: '.print_r($subject->getContext(), true)."\n";
+    }
+}
+```
 
 ## Ram
 En v2.2, le but de cette classe était de se connecter à un serveur memcache(d) via la classe PHP `Memcache`. Cela a cependant posé quelques problème puisque certains n'avait que la classe PHP `Memcached` de disponible (par choix ou non).<br>
