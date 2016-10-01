@@ -24,6 +24,37 @@ v3.0 : https://github.com/bulton-fr/bfw/blob/3.0/install/skeleton/index.php
 
 Tout le système passe donc via la classe `Application` dont il est possible de récupérer l'instance à n'importe quel moment (nous verrons plus tard dans le guide).
 
+Pour initialiser le framework il faut donc instancier la classe `Application` via la méthode static `init()` ou `getInstance()`. Il n'y a aucune différence entre les deux, l'une est un alias de l'autre.<br>
+Il est possible de passer un tableau de paramètre à ces fonctions. En voici la liste :<br>
+* (string) `rootDir` : Le chemin vers la racine de l'application (là où sont les dossiers app, src et web).<br>Sa valeur par défaut est l'équivalent de `/vendor/bulton-fr/bfw/src/class/core/../../../../../../`
+* (string) `vendorDir` : Le chemin vers le dossier vendor.<br>Sa valeur par défaut est l'équivalent de `/vendor/bulton-fr/bfw/src/class/core/../../../../../`
+* (boolean) `runSession` : S'il faut initialiser les sessions php ou non. Par défaut à `true`
+
+# Architecture des dossiers
+Dans le but d'une meilleurs organisation des dossiers, l'architecture des dossiers à changer.<br>
+Un script pour le déplacement automatiquement les dossiers et fichiers vers la nouvelle architecture sera mit en place.
+
+v2.2 | v3.0
+---- | ----
+![v2.2 tree](http://img.bulton.fr/github/bfw-tree-v2.2.png) | ![v3.0 tree](http://img.bulton.fr/github/bfw-tree-v3.0.png) 
+
+# Constantes
+Du fait que l'architecture est changée, les constantes ont elle aussi changée. De plus, afin de respecter la norme PSR-2, les constantes sont toutes passées exclusivement en majuscule.
+
+Voici la liste des constantes :
+* `ROOT_DIR` => Valeur de l'option `rootDir` (anciennement `path`)
+* `APP_DIR` => `ROOT_DIR.'app/'`
+* `CONFIG_DIR` => `APP_DIR.'config/'`
+* `MODULES_DIR` => `APP_DIR.'modules/'` (anciennement `path_modules`)
+* `SRC_DIR` => `ROOT_DIR.'src/'`
+* `CLI_DIR` => `SRC_DIR.'cli/'`
+* `CTRL_DIR` => `SRC_DIR.'controllers/'` (anciennement `path_controllers`)
+* `MODELES_DIR` => `SRC_DIR.'modeles/'` (anciennement `path_modeles`)
+* `VIEW_DIR` => `SRC_DIR.'view/'` (anciennement `path_view`)
+* `WEB_DIR` => `ROOT_DIR.'web/'` (anciennement `path_web`)
+
+Les constantes commençant par `modulesLoadTime_` et par `kernelModuleLoad_` ont été supprimé.
+
 # Fonctions
 Toutes les fonctions ont été supprimé au profit d'helpers qui sont ici des classes.<br>
 Ce choix s'explique par la possibilité de faire des tests unitaires sur ses helpers afin d'être assuré de leurs bon fonctionnement. Cela permet aussi de plus facilement surcharger les méthodes (ce qui n'était pas possible avec les fonctions).
@@ -167,7 +198,68 @@ v3.0 `public static function isStarted()`
 Aucun changement.
 
 # Utilisation de la classe Application
-@TODO
+C'est dans le but de remplacer la class `Kernel` ainsi que les fichiers `bootstrap.php` et `BFW_init.php` que la class `Application` a été conçu.
+
+Elle a pour but d'initialiser tout le framework.
+Il s'agit d'une class utilisant le [design pattern Singleton](https://fr.wikipedia.org/wiki/Singleton_(patron_de_conception)). C'est à dire qu'il n'y a qu'une seule instance possible de la classe. Cela permet tout au long d'une page de toujours avoir la même instance et avoir facilement accès à son instance via la méthode `getInstance`.
+
+## Fonctionnement
+### Lors de l'instanciation
+Voici la liste des actions effectuées durant la phase d'instanciation :
+* Activation du [tampon de sortie](http://php.net/manual/fr/intro.outcontrol.php)
+* Initialise les options en mergeant les options données en paramètre avec celles par défaut
+* Initialise les constantes liées au framework
+* Récupère l'instance de l'autoloader de Composer
+* Ajoute les namespaces lié à l'application à l'autoloader de Composer
+* Récupère les infos du fichiers de configuration du framework uniquement (ne lit pas ceux des modules)
+* Initialise l'objet contenant toutes les informations sur la requête http en cours (informations à vide en mode cli)
+* Initialise les sessions
+* Initialise le système pour la personnalisation de levée d'erreurs ou d'exception
+* Initialise le système de modules
+* Définie le tableau listant les actions qui seront fait durant l'appel à la méthode run()
+* Force l'envoi d'un header text/html au format UTF-8
+
+### Lors de l'appel à la méthode run()
+La liste des actions est surchargeable en modifiant la méthode `declareRunPhases()` via l'héritage.<br>
+Voici la liste des actions par défaut effectuées durant l'exécution de la méthode `run` :
+* Connexion aux serveurs memcache(d) s'il y en a de définie dans la config
+* Lecture de tous les modules présents et génère l'arbre de dépendance utilisé pour chargé les modules dans le bon ordre
+* Initialise les modules dit "core". C'est à dire les modules déclaré dans le fichier de configuration pour la clé `modules`.
+* Initialise tous les autres modules (dit "app") dans l'ordre de chargement définie par l'arbre de dépendances.
+* Si on est mode cli, lecture du paramètre `f` pour lancer le fichier demandé.
+
+Pour chacune de ces actions, une notification est envoyé à tous les [observateurs](https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)) déclarés.
+
+## Getters disponibles
+### getInstance
+`public static function getInstance($options = [])`
+
+Permet d'obtenir l'instance courante de la classe.<br>
+La paramètre `$options` est uniquement exploité lors de l'instanciation de la classe. Une fois l'instanciation effectué, il n'est plus nécessaire de passer un paramètre puisqu'il ne sera pas lu.
+
+### getComposerLoader
+`public function getComposerLoader()`
+
+Permet d'obtenir l'instance du loader de Composer.
+
+### getConfig
+`public function getConfig($configKey)`
+
+Permet de récupérer la valeur d'une clé de config présent dans le fichier de configuration du framework uniquement (ne lira pas les autres fichiers de config).
+
+### getOption
+`public function getOption($optionKey)`
+
+Permet de récupérer la valeur d'une option utilisée par le framework.
+Liste des options et leurs valeurs par défaut :
+* `rootDir` : L'équivalent du chemin `/vendor/bulton-fr/bfw/src/class/core/../../../../../../`
+* `vendorDir` : L'équivalent du chemin `/vendor/bulton-fr/bfw/src/class/core/../../../../../`
+* `runSession` : `true`
+
+### getRequest
+`public function getRequest()`
+
+Permet de récupérer l'instance de la classe `\BFW\Request` donnant les informations sur la requête HTTP effectuée.
 
 # Modification sur le fonctionnement interne d'un module
 @TODO
