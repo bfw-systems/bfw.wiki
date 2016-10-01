@@ -197,6 +197,444 @@ v3.0 `public static function isStarted()`
 
 Aucun changement.
 
+# Class
+En plus des changements sur les fonctions, les classes aussi on été refaites.
+
+* [`CreateClasse`](#createclasse) : **Supprimée** Elle aurait ça place dans un module.
+* [`Date`](#date) : Elle devient la classe `Dates`
+* [`Form`](#form) : Renommage des méthodes et ajout de nouvelle méthodes à propos du stockage des tokens
+* [`Kernel`](#kernel) : Devient la classe `Application`
+* [`Modules`](#modules) : Devient les classe `Modules` et `Module`
+* [`Observer`](#observer) : **Supprimée** ... Sera remit d'ici quelques temps.
+* [`Ram`](#ram) : Devient les classes `Memcache` et `Memcached`
+* [`Visiteur`](#visiteur) : Devient la class `Request`
+* [`XmlWriterCustom`](#xmlwritercustom) : **Supprimée** Elle aurait ça place dans un module.
+
+## CreateClasse
+Cette classe permettait de générer dynamiquement le code php pour définir une nouvelle classe.
+J'ai pris le partie de dire que c'est une fonctionnalité qui n'est pas essentiel à la majorité des applications et, par conséquence, que cette classe aurait plutôt sa place dans un module. Elle a donc été **supprimée**.
+
+## Date
+Renommé `Dates`, son rôle est toujours le même. Une surcouche à la classe `DateTime` de php.<br>
+Auparavant cette classe était exclusivement française. Une notion d'intertionalisation (i18n) y a été ajouté. L'intégration d'i18n était perfectible, elle sera amenée à être revu dans les futurs versions via l'utilisation d'une futur classe `I18n`.
+
+### Liste des différences sur les attributs présents en v2.2
+Ils ont tous été supprimé afin d'exploiter directement les informations présent dans la class `DateTime`.
+
+### Liste des différences sur les méthodes présentes en v2.2
+#### getDate
+v2.2 `public function getDate()`<br>
+v3.0 `public function getDate()`
+
+Aucun changement.
+
+#### getAnnee
+v2.2 `public function getAnnee()`<br>
+v3.0 `public function getYear()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getMois
+v2.2 `public function getMois()`<br>
+v3.0 `public function getMonth()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getJour
+v2.2 `public function getJour()`<br>
+v3.0 `public function getDay()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getHeure
+v2.2 `public function getHeure()`<br>
+v3.0 `public function getHour()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getMinute
+v2.2 `public function getMinute()`<br>
+v3.0 `public function getMinute()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getSeconde
+v2.2 `public function getSeconde()`<br>
+v3.0 `public function getSecond()`
+
+Le retour est forcé sur du int. Ce n'est donc plus une string.
+
+#### getZone
+v2.2 `public function getZone()`<br>
+v3.0 `public function getZone()`
+
+Aucun changement
+
+#### MAJ_Attributes
+v2.2 `final private function MAJ_Attributes()`<br>
+v3.0 **Supprimée**
+
+Du fait d'utiliser directement les attributs DateTime plutôt que de les stocker dans la classe, il n'y a plus besoin de mettre à jour les attributs. Donc cette fonction n'était plus nécessaire.
+
+#### modify
+v2.2 `public function modify($cond)`<br>
+v3.0 `public function modify($modify)`
+
+Aucun changement
+
+#### getSql
+v2.2 `public function getSql($decoupe=false)`<br>
+v3.0 `public function getSqlFormat($returnArray = false)`
+
+Aucun changement
+
+#### setZone
+v2.2 `public function setZone($NewZone)`<br>
+v3.0 **Supprimée**
+
+Du fait d'utiliser directement les attributs de DateTime en v3.0, il est maintenant préférable d'exploiter directement la méthode php [DateTime::setTimezone](http://php.net/manual/fr/datetime.settimezone.php).
+
+#### lst_TimeZone
+v2.2 `public function lst_TimeZone()`<br>
+v3.0 `public function lstTimeZone()`
+
+Aucun changement
+
+#### lst_TimeZoneContinent
+v2.2 `public function lst_TimeZoneContinent()`<br>
+v3.0 `public function lstTimeZoneContinent()`
+
+Aucun changement
+
+#### lst_TimeZonePays
+v2.2 `public function lst_TimeZonePays($continent)`<br>
+v3.0 `public function lstTimeZonePays($continent)`
+
+Aucun changement
+
+#### aff_simple
+v2.2 `public function aff_simple($tout=true, $minus=false)`<br>
+v3.0 `public function humainReadable($returnDateAndTime = true)`
+
+Le premier paramètre permettant de choisir de n'avoir que la date ou la date et le temps a été renommé.<br>
+Le second paramètre afin de forcer le texte en minuscule à lui été supprimé. Cette fonction est uniquement là pour rendre la différence de date facilement compréhensible.
+
+## Form
+Cette classe permet toujours uniquement de créer et vérifier un token dans le but de se sécurisé contre [les failles CSRF](https://fr.wikipedia.org/wiki/Cross-Site_Request_Forgery).
+
+Les méthodes on été renommé et de nouvelle méthode (accessibilité `protected`) permettent une meilleurs surcharge sur la manière de stocker les tokens.
+
+### Liste des différences sur les attributs présents en v2.2
+#### $_kernel
+v2.2 `protected $_kernel;`
+v3.0 **Supprimée**
+
+Puisque la classe `Kernel` a été supprimé au bénéfice de la classe `Application` qui exploite le design pattern singleton. Plus d'intérêt à avoir cet attribut.
+
+#### $idForm
+v2.2 `protected $idForm;`
+v3.0 `protected $formId = '';`
+
+### Liste des différences sur les méthodes présentes en v2.2
+#### __construct
+v2.2 `public function __construct($idForm=null)`<br>
+v3.0 `public function __construct($formId)`
+
+Le paramètre indiquant l'id du formulaire est maintenant obligatoire.
+
+#### setIdForm
+v2.2 `public function setIdForm($idForm)`<br>
+v3.0 **Supprimée**
+
+Puisque le paramètre sur le constructeur est devenu obligatoire. Plus d'intérêt à garder cet accesseur.
+
+#### tokenCreate
+v2.2 `public function tokenCreate()`<br>
+v3.0 `public function createToken()`
+
+Simplement du renommage.
+
+#### tokenVerif
+v2.2 `public function tokenVerif()`<br>
+v3.0 `public function checkToken($tokenToCheck, $timeExp = 15)`
+
+La méthode ne vas plus directement chercher le token dans la variable `$_POST`. Il faut lui indiquer via le premier paramètre le token reçu de l'utilisateur.
+Ajout du temps d'expiration en minute du token via le second paramètre. La valeur par défaut est la durée qui était définie en v2.2.
+
+## Kernel
+A été complètement supprimée. Pour plus d'informations à propos du fonctionnement de la classe `Application`, merci de se référer au chapitre [Utilisation de la classe Application](#utilisation-de-la-classe-application).
+
+## Modules
+Anciennement, cette classe gérait la liste des modules à charger, chargeait les modules ainsi que leurs informations et était détentrice de leurs statut.
+En v3.0, cette classe à été séparé en deux classes. Les classes `Modules` et `Module`.<br>
+`Modules` est chargé de définir la liste des modules.<br>
+Tant dis que `Module` est un classe dont le but est charger un module ainsi que ses informations. Ainsi il y aura autant d'instance de `Module` qu'il y a de module dans l'application.<br>
+Il ne faut pas pour autant avoir peur d'avoir beaucoup de module. En PHP c'est la définition d'une classe qui est lourde et non les instances (cf [Zoom sur les objets PHP - Julien Pauli - Forum PHP 2015](https://youtu.be/_84eIkA3j54?t=23m57s)).
+
+Pour plus d'informations à propos du fonctionnement des classes `Modules` et `Module`, merci de se référer au chapitre [Modification sur le fonctionnement interne d'un module](#modification-sur-le-fonctionnement-interne-dun-module).
+
+## Observer
+Cette classe à pour but de simplifier l'usage du `SplOberser` dans le cadre du design pattern [Observateur](https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)).<br>
+Elle a été supprimée en v3.0 dans un premier temps mais sera remise avant la sortie officiel de la v3.0.<br>
+Cette partie sera donc mise à jour en conséquence à ce moment là.
+
+## Ram
+En v2.2, le but de cette classe était de se connecter à un serveur memcache(d) via la classe PHP `Memcache`. Cela a cependant posé quelques problème puisque certains n'avait que la classe PHP `Memcached` de disponible (par choix ou non).<br>
+Ainsi, dans le but de permettre d'utiliser la classe PHP souhaitée, les deux classes ont été créé. De plus, le système interne permet de choisir une autre classe qui serait, par exemple, dans un module.
+
+Le fait qu'il y est deux classes s'explique par le fait que `\BFW\Memcache` hérite de `\Memcache` et que `\BFW\Memcached` hérite de `\Memcached`. Il est ainsi possible d'exploiter directement les attributs et méthodes des classes native de PHP.<br>
+Les deux classes ont bien sûr des méthodes communes. Pour éviter une duplication du code, un [trait](http://php.net/manual/fr/language.oop5.traits.php) est présent et inclus par les deux classes.
+
+### Liste des différences sur les attributs présents en v2.2
+#### $_kernel
+v2.2 `protected $_kernel;`
+v3.0 `protected $app`
+
+Puisque la classe `Kernel` a été supprimé au bénéfice de la classe `Application` qui exploite le design pattern singleton, il n'y aurait logiquement plus d'intérêt à avoir cet attribut.<br>
+Cependant, à la différences de d'autres classes, il existe ici un attribut pour stocker l'instance de la classe Application. Cela à pour but de simplifier l'héritage de la classe Application par une classe personnelle sans devoir surchargé aussi les classes Memcache(d).<br>
+La majorité des autres classes n'ont pas cet attribut car ils sont indépendant de la classe `Application`.
+
+#### $server_connect
+v2.2 `protected $server_connect = false;`<br>
+v3.0 **Supprimée**
+
+Du fait d'étendre directement des classes native PHP `Memcache` et `Memcached`, il ne m'a pas semblé utile de garder cette information obtenable directement et facilement via les classes native.
+
+#### $Server
+v2.2 `protected $Server;`<br>
+v3.0 **Supprimée**
+
+Cet attribut contenait l'instance vers la class PHP `Memcache`. Du fait de l'héritage sous la v3.0, cet attribut n'avait plus aucun sens.
+
+#### $debug
+v2.2 `public $debug = false;`
+v3.0 **Supprimée**
+
+Cet attribut n'était en réalité pas utilisé en v2.2.
+
+### Liste des différences sur les méthodes présentes en v2.2
+#### __construct
+v2.2 `public function __construct($host, $port)`<br>
+v3.0 `public function __construct(\BFW\Application $app)`
+
+Permettait en v2.2 de ce connecter à un seul serveur. En v3.0, l'instance d'`Application` est récupéré. A partir de là le fichier de config du framework est lu sur la déclaration des serveurs memcache(d) auxquels se connecter et s'y connecte.
+
+#### setVal
+v2.2 `public function setVal($key, $data, $expire=0)`<br>
+v3.0 **Supprimée**
+
+Du fait de l'héritage des classes native de PHP, les méthodes [`Memcache::set`](http://php.net/manual/fr/memcache.set.php) et [`Memcached::set`](http://php.net/manual/fr/memcached.set.php) sont directement utilisable.
+
+#### majExpire
+v2.2 `public function majExpire($key, $exp)`<br>
+v3.0 `public function majExpire($key, $expire)` _(présent dans le trait)_
+
+Aucun changement sur les paramètres.<br>
+Une nouvelle exception sera levé si la clé n'a pas été trouvé.
+
+#### ifExists
+v2.2 `public function ifExists($key)`<br>
+v3.0 `public function ifExists($key)` _(présent dans le trait)_
+
+Aucun changement.
+
+#### delete
+v2.2 `public function delete($key)`<br>
+v3.0 **Supprimée**
+
+Du fait de l'héritage des classes native de PHP, les méthodes [`Memcache::delete`](http://php.net/manual/fr/memcache.delete.php) et [`Memcached::delete`](http://php.net/manual/fr/memcached.delete.php) sont directement utilisable.
+
+#### getVal
+v2.2 `public function getVal($key)`<br>
+v3.0 **Supprimée**
+
+Du fait de l'héritage des classes native de PHP, les méthodes [`Memcache::get`](http://php.net/manual/fr/memcache.get.php) et [`Memcached::get`](http://php.net/manual/fr/memcached.get.php) sont directement utilisable.
+
+## Visiteur
+Cette classe a, depuis le début, pour but de représenter la requête http et donc les infos provenant du visiteur de l'application. Cependant, avec le temps, je trouvais le nom de moins en moins parlant. D'où le renommage.<br>
+Son but reste le même, récupérer les informations à propos de la requête http courante.
+
+Du fait qu'importe où l'on se trouve dans l'application, il n'y aura toujours qu'une seul requête http ayant mené au lancement de l'application; cette classe est maintenant sous le [design pattern Singleton](https://fr.wikipedia.org/wiki/Singleton_(patron_de_conception)).
+
+### Liste des différences sur les attributs présents en v2.2
+#### $_kernel
+v2.2 `protected $_kernel;`
+v3.0 **Supprimée**
+
+Puisque la classe `Kernel` a été supprimé au bénéfice de la classe `Application` qui exploite le design pattern singleton. Plus d'intérêt à avoir cet attribut.
+
+#### $idSession
+v2.2 `protected $idSession = null;`<br>
+v3.0 **Supprimée**
+
+Cette attribut contenait la valeur de `$_SESSION['idSess']` plutôt que l'id de session php. Il n'y avait aucun intérêt à garder ceci. Si une id personnel est attribué à la session par l'application, c'est pour de la logique métier; ça n'a donc pas sa place dans le framework. 
+
+#### $ip
+v2.2 `protected $ip = '';`<br>
+v3.0 `protected $ip;`
+
+Aucun changement.
+
+#### $host
+v2.2 `protected $host = '';`<br>
+v3.0 `protected $request;`
+
+L'attribut `$request` est un objet contenant plusieurs informations sur la requête (voir la function php [parse_url](http://php.net/manual/fr/function.parse-url.php)). L'host courant de la requête est sur l'attribut `host` de `$request`.
+
+#### $proxy
+v2.2 `protected $proxy = '';`<br>
+v3.0 **Supprimée**
+
+Le système de détection de proxy était efficace au moment de sa création. Aujourd'hui il ne l'est plus. J'ai donc fait le choix de retirée tout ce qui avait un rapport avec les proxys.
+
+#### $proxyIp
+v2.2 `protected $proxyIp = '';`<br>
+v3.0 **Supprimée**
+
+Le système de détection de proxy était efficace au moment de sa création. Aujourd'hui il ne l'est plus. J'ai donc fait le choix de retirée tout ce qui avait un rapport avec les proxys.
+
+#### $proxyHost
+v2.2 `protected $proxyHost = '';`<br>
+v3.0 **Supprimée**
+
+Le système de détection de proxy était efficace au moment de sa création. Aujourd'hui il ne l'est plus. J'ai donc fait le choix de retirée tout ce qui avait un rapport avec les proxys.
+
+#### $os
+v2.2 `protected $os = '';`<br>
+v3.0 **Supprimée**
+
+La détection du système d'exploitation ne fait pas partie du rôle d'une classe donnant les informations sur la requête http puisque ça fait partie des informations sur l'utilisateur ayant fait la requête.
+De plus, la maintenabilité de la liste des différents systèmes d'exploitation est un travail beaucoup trop lourd. J'ai pris le partie de dire qu'il s'agit du travail d'un module.
+
+#### $nav
+v2.2 `protected $nav = '';`<br>
+v3.0 **Supprimée**
+
+La détection du navigateur ne fait pas partie du rôle d'une classe donnant les informations sur la requête http puisque ça fait partie des informations sur l'utilisateur ayant fait la requête.
+De plus, la maintenabilité de la liste des différents navigateurs est un travail beaucoup trop lourd. J'ai pris le partie de dire qu'il s'agit du travail d'un module.
+
+#### $langue
+v2.2 `protected $langue = '';`<br>
+v3.0 **Supprimée**
+
+Cette attribut contenait la version humainement lisible des initiales d'une langue. Exemple "FR" => "Français".
+La maintenabilité de la liste des différentes langues est un travail beaucoup trop lourd. J'ai pris le partie de dire qu'il s'agit du travail d'un module.<br>
+De plus les initiales d'une langue est largement suffisent pour la majorité des cas.
+
+#### $langueInitiale
+v2.2 `protected $langueInitiale = '';`<br>
+v3.0 `protected $lang;`
+
+Aucun changement.
+
+#### $proviens
+v2.2 `protected $proviens = '';`<br>
+v3.0 `protected $referer;`
+
+Aucun changement.
+
+#### $url
+v2.2 `protected $url = '';`<br>
+v3.0 `protected $request;`
+
+L'attribut `$request` est un objet contenant plusieurs informations sur la requête (voir la function php [parse_url](http://php.net/manual/fr/function.parse-url.php)). L'url courante de la requête sans l'hôte est sur l'attribut `path` de `$request`.
+
+#### $bot
+v2.2 `protected $bot = '';`<br>
+v3.0 **Supprimée**
+
+Du fait d'avoir retiré l'attribut `$nav` la détection d'un bot a elle aussi été retirée.
+
+### Liste des différences sur les méthodes présentes en v2.2
+Beaucoup de choses ont changé sur le système de détection interne du fait de la suppression d'attributs. Je ne parlerais donc ici uniquement des méthodes publiques.
+
+#### __construct
+v2.2 `public function __construct()`<br>
+v3.0 `public static function getInstance()`
+
+Passage sous le design pattern Singleton. Aucun autre changement.
+
+#### getIdSession
+v2.2 `public function getIdSession()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getIp
+v2.2 `public function getIp()`<br>
+v3.0 `public function getIp()`
+
+Aucun changement.
+
+#### getHost
+v2.2 `public function getHost()`<br>
+v3.0 `public function getRequest()`
+
+Voir plus haut les informations sur l'ancien attribut `$host`.
+
+#### getProxy
+v2.2 `public function getProxy()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getProxyIp
+v2.2 `public function getProxyIp()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getProxyHost
+v2.2 `public function getProxyHost()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getOs
+v2.2 `public function getOs()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getNav
+v2.2 `public function getNav()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getLangue
+v2.2 `public function getLangue()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+#### getLangueInitiale
+v2.2 `public function getLangueInitiale()`<br>
+v3.0 `public function getLang()`
+
+Aucun changement.
+
+#### getProviens
+v2.2 `public function getProviens()`<br>
+v3.0 `public function getReferer()`
+
+Aucun changement.
+
+#### getUrl
+v2.2 `public function getUrl()`<br>
+v3.0 `public function getRequest()`
+
+Voir plus haut les informations sur l'ancien attribut `$url`.
+
+#### getBot
+v2.2 `public function getBot()`<br>
+v3.0 **Supprimée**
+
+L'attribut a été supprimé.
+
+## XmlWriterCustom
+Ce n'est pas le but d'un framework d'avoir un système d'écriture d'xml intégré mais celui d'un module puisque ce n'est pas utilisé la majorité des applications.
+
 # Utilisation de la classe Application
 C'est dans le but de remplacer la class `Kernel` ainsi que les fichiers `bootstrap.php` et `BFW_init.php` que la class `Application` a été conçu.
 
